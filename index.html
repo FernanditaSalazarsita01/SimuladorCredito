@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma de Simulación de Crédito</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Crédito Personal Financiero</p>
+      <h1>Simulador de Crédito Personal</h1>
+      <p class="subtitle">Calcula una tabla de amortización constante con interés sobre saldo insoluto e IVA sobre intereses.</p>
+    </section>
+
+    <form id="credit-form" class="credit-form">
+      <div class="form-group">
+        <label for="monto">Monto del Crédito Solicitado ($):</label>
+        <input type="number" id="monto" value="150000" min="1" step="0.01" required />
+      </div>
+
+      <div class="form-group">
+        <label for="tasa">Tasa de Interés Anual Ordinaria (%):</label>
+        <input type="number" id="tasa" value="34" min="0" step="0.1" required />
+      </div>
+
+      <div class="form-group">
+        <label for="plazo">Plazo del Financiamiento (Meses):</label>
+        <select id="plazo" required>
+          <option value="12">12 meses</option>
+          <option value="24">24 meses</option>
+          <option value="36">36 meses</option>
+          <option value="48" selected>48 meses</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="iva">IVA sobre intereses (%):</label>
+        <input type="number" id="iva" value="16" min="0" step="0.1" required />
+      </div>
+
+      <button type="button" id="btn-calcular">Calcular Simulación</button>
+      <button type="reset" class="btn-secondary">Limpiar</button>
+    </form>
+
+    <section id="resumen" class="summary hidden" aria-live="polite">
+      <article>
+        <span>Monto solicitado</span>
+        <strong id="res-monto">$0.00</strong>
+      </article>
+      <article>
+        <span>Pago a capital mensual</span>
+        <strong id="res-capital">$0.00</strong>
+      </article>
+      <article>
+        <span>Total de intereses</span>
+        <strong id="res-intereses">$0.00</strong>
+      </article>
+      <article>
+        <span>IVA total</span>
+        <strong id="res-iva">$0.00</strong>
+      </article>
+      <article>
+        <span>Total a pagar</span>
+        <strong id="res-total">$0.00</strong>
+      </article>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header">
+        <h2>Tabla de Amortización</h2>
+        <p>Esquema de pago a capital fijo.</p>
+      </div>
+
+      <div class="table-responsive">
+        <table id="tabla-amortizacion">
+          <thead>
+            <tr>
+              <th>Periodo</th>
+              <th>Saldo inicial</th>
+              <th>Capital</th>
+              <th>Interés</th>
+              <th>IVA interés</th>
+              <th>Pago mensual</th>
+              <th>Saldo final</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="7" class="empty">Presiona “Calcular Simulación” para generar la tabla.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
